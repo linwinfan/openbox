@@ -40,8 +40,9 @@ class StoreRepository(
                         return@withContext LoadResult.Network(index)
                     }
                 }
-            } catch (_: Exception) {
+            } catch (e: Exception) {
                 // 落到缓存
+                android.util.Log.w("OpenBox", "网络拉取索引失败，降级缓存/种子", e)
             }
         }
         // 2. 本地缓存

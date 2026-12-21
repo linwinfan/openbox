@@ -33,8 +33,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         data class Error(val message: String) : DlState
     }
 
-    private val repository = StoreRepository(application, okhttp3.OkHttpClient())
-    private val downloader = ApkDownloader(okhttp3.OkHttpClient())
+    private val httpClient = okhttp3.OkHttpClient.Builder()
+        .connectTimeout(20, java.util.concurrent.TimeUnit.SECONDS)
+        // APK 通常较大、链路可能慢：读超时放宽到单次读取 2 分钟
+        .readTimeout(120, java.util.concurrent.TimeUnit.SECONDS)
+        .writeTimeout(60, java.util.concurrent.TimeUnit.SECONDS)
+        .build()
+
+    private val repository = StoreRepository(application, httpClient)
+    private val downloader = ApkDownloader(httpClient)
 
     private val _uiState = MutableStateFlow(UiState())
     val uiState: StateFlow<UiState> = _uiState.asStateFlow()
