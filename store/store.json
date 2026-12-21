@@ -1,0 +1,59 @@
+{
+  "updatedAt": "2026-12-21",
+  "notice": "内置示例清单：运行 tools/add_app.py 或编辑 store/store.json 添加更多开源应用。",
+  "categories": [
+    "工具",
+    "影音",
+    "地图"
+  ],
+  "apps": [
+    {
+      "id": "fdroid",
+      "name": "F-Droid",
+      "category": "工具",
+      "summary": "自由开源应用的目录与安装器，所有应用均可由源码复现构建",
+      "description": "F-Droid 收录的应用全部为自由软件，构建过程可复现、权限透明、无追踪广告。通过 F-Droid 可以浏览、安装并管理这些应用。",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/f-droid/fdroidclient",
+      "package": "org.fdroid.fdroid",
+      "versionName": "2.0.3",
+      "icon": "icons/fdroid.png",
+      "apk": "https://f-droid.org/F-Droid.apk",
+      "md5": "659ed77b4ec24a6c0ff0e248d8ccd873",
+      "size": 12774751,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "id": "newpipe",
+      "name": "NewPipe",
+      "category": "影音",
+      "summary": "YouTube 第三方客户端：无广告、后台播放、订阅流",
+      "description": "NewPipe 是一个轻量级 YouTube 前端：不依赖 Google Play 服务，支持后台播放、播放列表、订阅源与视频/音频下载，全部数据可自托管。",
+      "license": "GPL-3.0-only",
+      "source": "https://github.com/TeamNewPipe/NewPipe",
+      "package": "org.schabi.newpipe",
+      "versionName": "0.29.3",
+      "icon": "icons/newpipe.png",
+      "apk": "https://github.com/TeamNewPipe/NewPipe/releases/download/v0.29.3/NewPipe_v0.29.3.apk",
+      "md5": "67056c928252bd9efd6764b809d20b60",
+      "size": 16980865,
+      "addedAt": "2026-12-21"
+    },
+    {
+      "id": "organicmaps",
+      "name": "Organic Maps",
+      "category": "地图",
+      "summary": "离线地图与导航，开源免费无广告",
+      "description": "基于 OpenStreetMap 的离线地图应用：出发前下载地图，之后导航完全不联网；无广告、无追踪，支持书签与兴趣点标注。",
+      "license": "0BSD",
+      "source": "https://github.com/organicmaps/organicmaps",
+      "package": "app.organicmaps.web",
+      "versionName": "2026.12.02-5-Web",
+      "icon": "icons/organicmaps.png",
+      "apk": "https://github.com/organicmaps/organicmaps/releases/download/2026.12.02-5-android/OrganicMaps-26120205-web-release.apk",
+      "md5": "e45a4d6663c629b975ca7b9e7252fc0d",
+      "size": 66071726,
+      "addedAt": "2026-12-21"
+    }
+  ]
+}
