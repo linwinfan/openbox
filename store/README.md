@@ -18,7 +18,7 @@ App 端通过 `gradle.properties` 的 `storeJsonUrl` 拉取本目录的 `store.j
 | `versionName` | 建议 | 版本号（列表与详情展示） |
 | `minSdk` | 否 | 最低 Android API（详情提示） |
 | `icon` | 否 | 图标：相对本目录的路径（如 `icons/xxx.png`）或绝对 URL |
-| `apk` | 是 | APK 下载地址（直链） |
+| `apk` | 是 | APK 下载地址（直链）。**当前自托管**：指向本仓库滚动 release `apks` 的资产直链 |
 | `md5` | 否 | 下载后校验（强烈建议填） |
 | `size` | 否 | 字节数（详情展示"大小"） |
 | `addedAt` | 否 | 上架日期 |

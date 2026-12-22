@@ -54,10 +54,13 @@ python3 tools/add_app.py --name "F-Droid" --source https://gitlab.com/fdroid/fdr
 脚本会：下载 APK → 计算 md5/大小 → 提取图标到 `store/icons/` →
 更新 `store/store.json` 与内置种子 → 打印 git 提交命令。
 
-> **APK 托管建议**：GitHub 单文件上限 100MB。小 APK 可直接进仓库
-> （`store/apks/`，建议 `git lfs install && git lfs track "store/apks/*.apk"`）；
-> 大 APK 建议传 GitHub Releases，`store.json` 的 `apk` 字段填 release 直链
-> （美式哪咤就是这么做的：`releases/download/...` 直链）。
+> **APK 托管**：本商店采用**自托管**——APK 上传到本仓库的滚动 GitHub Release
+> 「[apks](https://github.com/linwinfan/openbox/releases/tag/apks)」，`store.json` 的
+> `apk` 字段指向 release 直链（美式哪咤同款做法；Releases 资产无 LFS 带宽配额，
+> 比 Git LFS 更适合分发）。上游出新版时：
+> `python3 tools/add_app.py ... --from-release --to-release` 一键拉取+转存+更新索引。
+> 不用 LFS 的原因：免费额度 1GB/月带宽会被 APK 下载迅速耗尽；
+> 若仍想把 APK 留在仓库树里，可 `git lfs install` 后用 `--copy-apk` 入 `store/apks/`。
 
 ## 换商店源
 

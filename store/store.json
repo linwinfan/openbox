@@ -18,7 +18,7 @@
       "package": "org.fdroid.fdroid",
       "versionName": "2.0.3",
       "icon": "icons/fdroid.png",
-      "apk": "https://f-droid.org/F-Droid.apk",
+      "apk": "https://github.com/linwinfan/openbox/releases/download/apks/fdroid-2.0.3.apk",
       "md5": "659ed77b4ec24a6c0ff0e248d8ccd873",
       "size": 12774751,
       "addedAt": "2026-12-21"
@@ -34,7 +34,7 @@
       "package": "org.schabi.newpipe",
       "versionName": "0.29.3",
       "icon": "icons/newpipe.png",
-      "apk": "https://github.com/TeamNewPipe/NewPipe/releases/download/v0.29.3/NewPipe_v0.29.3.apk",
+      "apk": "https://github.com/linwinfan/openbox/releases/download/apks/newpipe-0.29.3.apk",
       "md5": "67056c928252bd9efd6764b809d20b60",
       "size": 16980865,
       "addedAt": "2026-12-21"
@@ -50,7 +50,7 @@
       "package": "app.organicmaps.web",
       "versionName": "2026.12.02-5-Web",
       "icon": "icons/organicmaps.png",
-      "apk": "https://github.com/organicmaps/organicmaps/releases/download/2026.12.02-5-android/OrganicMaps-26120205-web-release.apk",
+      "apk": "https://github.com/linwinfan/openbox/releases/download/apks/organicmaps-2026.12.02-5-web.apk",
       "md5": "e45a4d6663c629b975ca7b9e7252fc0d",
       "size": 66071726,
       "addedAt": "2026-12-21"

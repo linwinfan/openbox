@@ -21,6 +21,7 @@ import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -43,6 +44,21 @@ def http_get(url: str, timeout: int = 120) -> bytes:
 
 def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "app"
+
+
+def git_remote_slug() -> str:
+    """从本仓库 git remote origin 解析 owner/repo；失败退回 linwinfan/openbox。"""
+    try:
+        url = subprocess.run(
+            ["git", "-C", ROOT, "remote", "get-url", "origin"],
+            capture_output=True, text=True, check=True,
+        ).stdout.strip()
+        m = re.search(r"github\.com[/:]([^/]+)/([^/#]+?)(?:\.git)?/?$", url)
+        if m:
+            return f"{m.group(1)}/{m.group(2)}"
+    except Exception:
+        pass
+    return "linwinfan/openbox"
 
 
 def latest_release_apk(owner_repo: str):
@@ -117,6 +133,11 @@ def main():
     p.add_argument("--min-sdk", type=int)
     p.add_argument("--package-name", help="应用包名（用于显示已安装版本）")
     p.add_argument("--copy-apk", action="store_true", help="同时把 APK 复制到 store/apks/")
+    p.add_argument(
+        "--to-release",
+        action="store_true",
+        help="上传 APK 到本仓库的滚动 release「apks」，apk 字段改指 release 直链（推荐）",
+    )
     args = p.parse_args()
 
     # ---- 确定 id 与 APK 地址 ----
@@ -149,6 +170,29 @@ def main():
         f.write(http_get(apk_url, timeout=300))
     md5, size = md5_and_size(apk_path)
     print(f"[apk] md5={md5} size={size}")
+
+    # ---- 可选：转存到本仓库 release 自托管 ----
+    if args.to_release:
+        repo_full = git_remote_slug()
+        asset_name = f"{app_id}-{version_hint or 'latest'}.apk"
+        staging = os.path.join(tmpdir, asset_name)
+        shutil.copyfile(apk_path, staging)
+        if subprocess.run(
+            ["gh", "release", "view", "apks", "-R", repo_full],
+            capture_output=True,
+        ).returncode != 0:
+            subprocess.run(
+                ["gh", "release", "create", "apks", "-R", repo_full,
+                 "--title", "商店 APK 自托管仓库",
+                 "--notes", "开源百宝箱商店 APK 自托管发布；滚动更新用 --clobber 覆盖上传。"],
+                check=True,
+            )
+        subprocess.run(
+            ["gh", "release", "upload", "apks", staging, "--clobber", "-R", repo_full],
+            check=True,
+        )
+        apk_url = f"https://github.com/{repo_full}/releases/download/apks/{asset_name}"
+        print(f"[release] 已转存 {repo_full} -> {apk_url}")
 
     # ---- 图标 ----
     os.makedirs(ICONS_DIR, exist_ok=True)
