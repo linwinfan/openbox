@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-21",
+  "updatedAt": "2026-12-22",
   "notice": "内置示例清单：运行 tools/add_app.py 或编辑 store/store.json 添加更多开源应用。",
   "categories": [
     "工具",
@@ -54,6 +54,23 @@
       "md5": "e45a4d6663c629b975ca7b9e7252fc0d",
       "size": 66071726,
       "addedAt": "2026-12-21"
+    },
+    {
+      "id": "maidong-ktv",
+      "name": "麦动KTV",
+      "category": "影音",
+      "summary": "开源电视 KTV 点歌应用：遥控器点歌 + 手机扫码点歌，免费无广告",
+      "description": "电视大屏当舞台、手机扫码当点歌台：自带曲库同步与 IJK 播放内核，支持遥控器与手机扫码点歌，Android TV / 机顶盒 / 手机均可用，免费无广告。",
+      "license": "学习交流 / 禁止商用",
+      "source": "https://github.com/ktv668899/maidong-ktv",
+      "package": "com.local.ktv",
+      "versionName": "1.5.10",
+      "minSdk": 21,
+      "icon": "icons/maidong-ktv.png",
+      "apk": "https://github.com/linwinfan/openbox/releases/download/apks/maidong-ktv-1.5.10.apk",
+      "md5": "ae0d115f73cc928a0f71d8258335b95c",
+      "size": 22710107,
+      "addedAt": "2026-12-22"
     }
   ]
 }
