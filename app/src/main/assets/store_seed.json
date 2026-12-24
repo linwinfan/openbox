@@ -1,6 +1,5 @@
 {
   "updatedAt": "2026-12-22",
-  "notice": "内置示例清单：运行 tools/add_app.py 或编辑 store/store.json 添加更多开源应用。",
   "categories": [
     "工具",
     "影音",
