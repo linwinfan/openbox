@@ -15,11 +15,25 @@ android {
         versionCode = 1
         versionName = "0.1.0"
 
+        // Google AdMob 配置：gradle.properties 中设置真实 ID；未配置时用官方测试 ID
+        val admobAppId = (project.findProperty("admobAppId") ?: "ca-app-pub-3940256099942544~3347511713").toString()
+        manifestPlaceholders["admobAppId"] = admobAppId
+
         // 商店索引地址：在 gradle.properties 的 storeJsonUrl 配置
         buildConfigField(
             "String",
             "STORE_JSON_URL",
             "\"${(project.findProperty("storeJsonUrl") ?: "").toString()}\"",
+        )
+        buildConfigField(
+            "String",
+            "ADMOB_BANNER_UNIT_ID",
+            "\"${(project.findProperty("admobBannerUnitId") ?: "ca-app-pub-3940256099942544/6300978111").toString()}\"",
+        )
+        buildConfigField(
+            "String",
+            "ADMOB_INTERSTITIAL_UNIT_ID",
+            "\"${(project.findProperty("admobInterstitialUnitId") ?: "ca-app-pub-3940256099942544/1033173712").toString()}\"",
         )
     }
 
@@ -68,4 +82,6 @@ dependencies {
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("com.google.code.gson:gson:2.11.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+    // Google AdMob 广告 SDK
+    implementation("com.google.android.gms:play-services-ads:24.9.0")
 }
