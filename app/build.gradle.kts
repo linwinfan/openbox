@@ -12,8 +12,8 @@ android {
         applicationId = "io.github.linwinfan.openbox"
         minSdk = 24
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        versionCode = 2
+        versionName = "0.2.0"
 
         // Google AdMob 配置：gradle.properties 中设置真实 ID；未配置时用官方测试 ID
         val admobAppId = (project.findProperty("admobAppId") ?: "ca-app-pub-3940256099942544~3347511713").toString()
@@ -29,11 +29,6 @@ android {
             "String",
             "ADMOB_BANNER_UNIT_ID",
             "\"${(project.findProperty("admobBannerUnitId") ?: "ca-app-pub-3940256099942544/6300978111").toString()}\"",
-        )
-        buildConfigField(
-            "String",
-            "ADMOB_INTERSTITIAL_UNIT_ID",
-            "\"${(project.findProperty("admobInterstitialUnitId") ?: "ca-app-pub-3940256099942544/1033173712").toString()}\"",
         )
     }
 

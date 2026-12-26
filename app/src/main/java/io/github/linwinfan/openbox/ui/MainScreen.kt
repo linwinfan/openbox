@@ -1,8 +1,5 @@
 package io.github.linwinfan.openbox.ui
 
-import android.app.Activity
-import android.content.Context
-import android.content.ContextWrapper
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -40,7 +37,6 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -60,7 +56,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import io.github.linwinfan.openbox.BuildConfig
-import io.github.linwinfan.openbox.ads.Ads
 import io.github.linwinfan.openbox.data.AppEntry
 import io.github.linwinfan.openbox.data.resolveIconUrl
 import io.github.linwinfan.openbox.download.ApkInstaller
@@ -77,17 +72,6 @@ fun MainScreen(viewModel: MainViewModel) {
     val downloads by viewModel.downloads.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var detailApp by remember { mutableStateOf<AppEntry?>(null) }
-
-    // AdMob：预加载插屏；某个应用下载完成后展示一次插屏
-    LaunchedEffect(Unit) { Ads.preloadInterstitial(context) }
-    val adShown = remember { mutableSetOf<String>() }
-    LaunchedEffect(downloads) {
-        downloads.forEach { (id, st) ->
-            if (st is MainViewModel.DlState.Ready && adShown.add(id)) {
-                context.findActivity()?.let { Ads.showInterstitial(it) }
-            }
-        }
-    }
 
     val index = uiState.index
     val allApps = index?.apps.orEmpty()
@@ -335,14 +319,4 @@ fun AppIcon(app: AppEntry, size: Dp) {
             }
         }
     }
-}
-
-/** 从 Compose LocalContext 中取出宿主 Activity（用于展示插屏广告） */
-private fun Context.findActivity(): Activity? {
-    var c: Context = this
-    while (c is ContextWrapper) {
-        if (c is Activity) return c
-        c = c.baseContext
-    }
-    return null
 }

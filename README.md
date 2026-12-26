@@ -76,18 +76,17 @@ storeJsonUrl=https://raw.githubusercontent.com/<用户名>/<商店仓库>/main/s
 
 原生版已接入 Google Mobile Ads SDK（`com.google.android.gms:play-services-ads`）：
 
-- **横幅广告**：主界面底部（`ui/AdBanner.kt`）
-- **插屏广告**：应用下载完成后展示一次（`ads/Ads.kt`）
+- **横幅广告**：主界面底部（`ui/AdBanner.kt`，`AdSize.BANNER`）
 - 初始化：`OpenBoxApp.onCreate` 调 `MobileAds.initialize`
-
-配置在 `gradle.properties`，默认是 Google 官方**测试 ID**，上线前替换成你在
-[AdMob 后台](https://admob.google.com/) 创建的真实 ID：
+- 配置在 `gradle.properties`（当前为真实 AdMob ID）：
 
 ```
-admobAppId=ca-app-pub-xxxxxxxx~xxxxxxxx     # App ID（对应 manifest 的 APPLICATION_ID meta-data）
-admobBannerUnitId=ca-app-pub-xxxxxxxx/yyyy  # 横幅广告位
-admobInterstitialUnitId=ca-app-pub-xxxxxxxx/zzzz  # 插屏广告位
+admobAppId=ca-app-pub-9240475149527022~3572136112
+admobBannerUnitId=ca-app-pub-9240475149527022/4339935646
 ```
+
+调试时可临时换成 Google 官方测试 ID（`ca-app-pub-3940256099942544~3347511713`
+/ `ca-app-pub-3940256099942544/6300978111`）。
 
 > 国内无 Google Play 服务的设备上 AdMob 可能不填充；需确保设备装有 Google Play 服务。
 
