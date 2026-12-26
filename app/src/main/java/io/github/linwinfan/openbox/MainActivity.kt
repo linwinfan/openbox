@@ -17,13 +17,13 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        requestConsent()
         enableEdgeToEdge()
         setContent {
             OpenBoxTheme {
                 MainScreen(viewModel = viewModel)
             }
         }
+        requestConsent()
     }
 
     /** AdMob UMP 同意管理：面向 EEA 等地区在加载广告前收集用户同意 */
