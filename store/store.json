@@ -70,6 +70,24 @@
       "md5": "860cdf36fb86828c472ecaa291bbc8b6",
       "size": 44781570,
       "addedAt": "2026-12-30"
+    },
+    {
+      "id": "lxmusic",
+      "name": "LX Music（洛雪音乐）",
+      "category": "影音",
+      "summary": "开源音乐搜索与播放器，多平台聚合搜索，需导入自定义音源",
+      "description": "LX Music（洛雪音乐）是开源的跨平台音乐播放器：支持多平台聚合搜索、歌单、歌词与下载，界面简洁。注意：受版权要求，官方自 1.2.0 起移除了内置在线音源，首次使用需先导入自定义音源才能播放。导入方法：设置 → 音乐来源 → 自定义源管理 → 导入 → 从网络导入，粘贴下列音源链接并勾选启用。加速音源链接（推荐，国内可用）：https://gh-proxy.org/raw.githubusercontent.com/pdone/lx-music-source/main/allinone/latest.js ；GitHub 原链接：https://raw.githubusercontent.com/pdone/lx-music-source/main/allinone/latest.js （音源来自第三方开源项目 pdone/lx-music-source，聚合多个音乐来源；如个别来源失效可稍后重试或更换其他音源）。",
+      "license": "Apache-2.0",
+      "source": "https://github.com/lyswhut/lx-music-mobile",
+      "homepage": "https://lyswhut.github.io/lx-music-doc/",
+      "package": "cn.toside.music.mobile",
+      "versionName": "1.9.4",
+      "minSdk": 21,
+      "icon": "icons/lxmusic.png",
+      "apk": "https://github.com/linwinfan/openbox/releases/download/apks/lx-music-1.9.4-arm64.apk",
+      "md5": "6f4dd9a1371b9e7fe2806c64d9b8aaf7",
+      "size": 13876762,
+      "addedAt": "2026-12-30"
     }
   ]
 }
