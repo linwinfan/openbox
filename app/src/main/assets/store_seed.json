@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01",
+  "updatedAt": "2027-01-02",
   "categories": [
     "影音"
   ],
@@ -13,12 +13,12 @@
       "license": "GPL-3.0-only",
       "source": "https://github.com/linwinfan/guoapp",
       "package": "com.guoapp.app",
-      "versionName": "2.0.19+133",
+      "versionName": "2.0.20+134",
       "minSdk": 24,
       "icon": "icons/guoapp.png",
-      "apk": "https://github.com/linwinfan/openbox/releases/download/apks/guoapp-2.0.19+133.apk",
-      "md5": "70aeb6a56943248b919bc00621960dbd",
-      "size": 44920730,
+      "apk": "https://github.com/linwinfan/openbox/releases/download/apks/guoapp-2.0.20+134.apk",
+      "md5": "b55cfb617a2e1f4e2f30351fe793dde1",
+      "size": 44970998,
       "addedAt": "2026-12-30"
     },
     {
